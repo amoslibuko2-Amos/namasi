@@ -2,7 +2,7 @@
 
 /* NAMASI — complete replacement stylesheet.
    Compatible with the existing HTML, product bag and Pesapal classes.
-   Product and gallery photographs remain uncropped; decorative backgrounds fill their tiles. */
+   Product and gallery photographs remain uncropped; the decorative hero collage fills its frame. */
 
 :root {
   color-scheme: light;
@@ -651,113 +651,130 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none !important;
   .site-header { position: static; }
 }
 
-/* NAMASI HOMEPAGE BACKGROUND & FLORAL DETAILS ------------------------------
-   Uses the four .hero-bg-tile elements in your updated index.html.
-   Product and gallery photographs remain uncropped.
-   Decorative background tiles use cover and may crop their edges. */
+/* ============================================================
+   NAMASI — FOUR-IMAGE HERO BACKGROUND + FLORAL DETAILS
+   ------------------------------------------------------------
+   Place the four files here:  assets/images/hero-bg-1.jpg
+                               assets/images/hero-bg-2.jpg
+                               assets/images/hero-bg-3.jpg
+                               assets/images/hero-bg-4.jpg
 
-.hair .hero-media.hero-background {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding: 8px;
+   This file lives in assets/styles.css, so the paths below start
+   with "images/" — that correctly points to assets/images/.
+
+   It works with the new HTML (four .hero-bg-tile elements) AND
+   with the older HTML (a single <img> inside .hero-media).
+   ============================================================ */
+
+/* ONE collage canvas on the hero media area itself. */
+.hair .hero-media {
+  position: relative;
   isolation: isolate;
-  background: linear-gradient(135deg, #400d1c, #906746, #290710);
+  padding: 10px;
+  background-color: var(--accent);
+  background-image:
+    url('images/hero-bg-1.jpg'),
+    url('images/hero-bg-2.jpg'),
+    url('images/hero-bg-3.jpg'),
+    url('images/hero-bg-4.jpg');
+  background-repeat: no-repeat;
+  background-origin: padding-box;
+  background-size: calc(50% - 5px) calc(50% - 5px);
+  background-position: left top, right top, left bottom, right bottom;
+  box-shadow: inset 0 0 0 1px rgba(255, 239, 222, .18);
 }
 
+/* The four tile elements become see-through windows, so the
+   collage above always shows — with new or old markup. */
 .hair .hero-background .hero-bg-tile {
-  position: relative;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
-  border: 1px solid rgba(255, 239, 222, .28);
-  border-radius: 8px;
-  background-color: var(--light);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  box-shadow: inset 0 0 25px rgba(41, 7, 16, .12);
-  transition: border-color .5s var(--ease), box-shadow .5s var(--ease);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
 }
 
-.hair .hero-background .hero-bg-tile:nth-child(1) {
-  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb_cjC9SUwuH9SQReO9q5i90wXdB_TNdG7fvzusVbNLA&s');
-}
+.hair .hero-background .hero-bg-tile::after { display: none; }
 
-.hair .hero-background .hero-bg-tile:nth-child(2) {
-  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf4y8BEWsn1SfydOekx0BTmpxA04qqK7AVomt_8EuKHA&s');
-}
+/* Older markup: hide the single photograph so the collage shows. */
+.hair .hero-media > img { display: none; }
 
-.hair .hero-background .hero-bg-tile:nth-child(3) {
-  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3_-WvjGPCRulDxscbHWV706Sdl1LJB2FanrJEzxCFGQ&s=10');
-}
-
-.hair .hero-background .hero-bg-tile:nth-child(4) {
-  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO9RxGVantEX14T3MngNfV4DNBji8N3bTLh1sPfmPx4g&s=10');
-}
-
-/* Soft photographic shading; never covers links or product text. */
-.hair .hero-background .hero-bg-tile::after {
+/* Welcome blooms when the page opens — decorative only.
+   Three flowers per row, never wrapping, gone within four seconds. */
+.hair .hero-media::before,
+.hair .hero-media::after {
   content: '';
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(41, 7, 16, .02), transparent 50%, rgba(41, 7, 16, .16));
-}
-
-/* A short flower welcome when the page opens — no endless animation.
-   Both layers stay inside the decorative collage, away from the CTA. */
-.hair .hero-media.hero-background::before,
-.hair .hero-media.hero-background::after {
-  display: block;
-  position: absolute;
-  z-index: 3;
-  inset: auto;
-  left: -4%;
-  width: 108%;
+  z-index: 4;
+  left: 0;
+  width: 100%;
   height: auto;
   margin: 0;
-  padding: 0 12px;
+  padding: 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
   text-align: center;
-  white-space: pre-wrap;
+  white-space: nowrap;
   font-family: Georgia, serif;
   font-weight: 400;
-  line-height: 2.6;
-  letter-spacing: clamp(18px, 4vw, 70px);
-  background: none;
+  line-height: 1;
+  letter-spacing: clamp(26px, 5vw, 76px);
+  text-indent: clamp(26px, 5vw, 76px);
+  filter: drop-shadow(0 2px 10px rgba(41, 7, 16, .45));
+  text-shadow: 0 0 18px rgba(255, 226, 223, .45);
   opacity: 0;
-  transform: translateY(90px) rotate(-7deg);
-  text-shadow: 0 2px 8px rgba(41, 7, 16, .7);
-  animation: namasi-welcome-blooms 3.8s var(--ease) .15s 1 both;
 }
 
-.hair .hero-media.hero-background::before {
-  content: '✿  ❀  ✿  ❀';
-  top: 10%;
-  color: #ffe0dd;
-  font-size: clamp(32px, 3.8vw, 57px);
+.hair .hero-media::before {
+  content: '\273F   \2740   \273F';
+  top: 13%;
+  color: #ffe2df;
+  font-size: clamp(34px, 3.6vw, 52px);
+  animation: namasi-bloom-in 4.2s var(--ease) .3s 1 both;
 }
 
-.hair .hero-media.hero-background::after {
-  content: '❀  ✿  ❀  ✿';
-  top: 46%;
-  color: #f9d3a7;
-  font-size: clamp(25px, 3vw, 45px);
-  animation-delay: .45s;
+.hair .hero-media::after {
+  content: '\2740   \273F   \2740';
+  top: 58%;
+  color: #f7d2a6;
+  font-size: clamp(26px, 2.8vw, 41px);
+  animation: namasi-bloom-in 4.2s var(--ease) .8s 1 both;
 }
 
-@keyframes namasi-welcome-blooms {
-  0% { opacity: 0; transform: translateY(90px) rotate(-7deg); }
-  22% { opacity: .9; }
-  65% { opacity: .75; }
-  100% { opacity: 0; transform: translateY(-110px) rotate(9deg); }
+@keyframes namasi-bloom-in {
+  0% { opacity: 0; transform: translateY(46px) scale(.82) rotate(-6deg); }
+  18% { opacity: .95; transform: translateY(18px) scale(1) rotate(-2deg); }
+  55% { opacity: .8; transform: translateY(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.04) rotate(3deg); }
 }
 
-/* COLOUR-CHANGING CARDS --------------------------------------------------- */
+/* A slow, low-contrast glow behind the headline. */
+.hair .hero-copy { overflow: hidden; }
+
+.hair .hero-copy::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  right: -18%;
+  bottom: -25%;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(239, 205, 179, .16), rgba(239, 205, 179, 0) 70%);
+  animation: namasi-soft-glow 16s ease-in-out infinite alternate;
+}
+
+.hair .hero-copy > * { position: relative; z-index: 1; }
+
+@keyframes namasi-soft-glow {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: .7; }
+  to { transform: translate3d(-6%, -5%, 0) scale(1.12); opacity: 1; }
+}
+
+/* COLOUR-CHANGING CARDS ------------------------------------- */
 .hair .product-card {
   padding: 14px;
   border: 1px solid var(--line);
@@ -781,9 +798,8 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none !important;
   transition: background-color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease), transform .45s var(--ease);
 }
 
-/* The small flower is decorative; it never blocks card interaction. */
 .hair .service-card::after {
-  content: '✿';
+  content: '\273F';
   position: absolute;
   top: 18px;
   right: 22px;
@@ -797,7 +813,7 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none !important;
   transition: opacity .4s var(--ease), transform .6s var(--ease);
 }
 
-/* Keyboard users receive the same visual feedback. */
+/* Keyboard focus gets the same colour feedback. */
 .hair .product-card:focus-within {
   background-color: #f6e7eb;
   border-color: #a46c7b;
@@ -807,6 +823,7 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none !important;
 .hair .service-card:focus-within {
   background-color: var(--accent);
   border-color: var(--accent);
+  box-shadow: 0 20px 45px -25px rgba(64, 13, 28, .5);
 }
 
 .hair .service-card:focus-within h3 { color: #fff8ef; }
@@ -841,39 +858,33 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none !important;
   .hair .service-card:hover .text-link { color: #f4d6b9; }
   .hair .service-card:hover .text-link { border-color: #f4d6b9; }
   .hair .service-card:hover::after { opacity: .85; transform: scale(1) rotate(10deg); }
-
-  .hair .hero-background .hero-bg-tile:hover {
-    border-color: #f4d6b9;
-    box-shadow: inset 0 0 30px rgba(41, 7, 16, .1), 0 0 18px rgba(244, 214, 185, .2);
-  }
 }
 
 @media (max-width: 600px) {
-  .hair .hero-media.hero-background {
-    height: clamp(360px, 110vw, 520px);
+  .hair .hero-media {
+    height: clamp(380px, 116vw, 540px);
     min-height: 0;
-    gap: 6px;
-    padding: 6px;
+    padding: 7px;
+    background-size: calc(50% - 3.5px) calc(50% - 3.5px);
   }
 
-  .hair .hero-background .hero-bg-tile { border-radius: 5px; }
   .hair .product-card { padding: 12px; border-radius: 12px; }
   .hair .catalog-grid .product-card { padding: 8px; }
   .hair .catalog-grid .card-action { flex-direction: column; align-items: flex-start; }
-  .hair .hero-media.hero-background::before,
-  .hair .hero-media.hero-background::after { letter-spacing: 18px; }
+  .hair .hero-media::before,
+  .hair .hero-media::after { letter-spacing: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hair .hero-media.hero-background::before,
-  .hair .hero-media.hero-background::after { display: none; animation: none !important; }
+  .hair .hero-media::before,
+  .hair .hero-media::after { display: none !important; animation: none !important; }
   .hair .product-card:hover,
   .hair .service-card:hover,
   .hair .service-card::after { transform: none; }
 }
 
 @media print {
-  .hair .hero-media.hero-background,
+  .hair .hero-media,
   .hair .service-card::after { display: none !important; }
   .hair .hero { display: block; }
   .hair .product-card,
