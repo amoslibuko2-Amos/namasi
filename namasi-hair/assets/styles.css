@@ -2113,3 +2113,130 @@ button:disabled {
     opacity: 1;
   }
 }
+/* ==========================================================================
+   NAMASI HERO — THREE-PHOTO SLIDESHOW
+   Paste this at the VERY BOTTOM of assets/styles.css.
+   It only touches the hero image area. Every other rule stays as it is.
+   ========================================================================== */
+
+/* Stop the older hero effects so they cannot sit on top of the photos. */
+.hero-media {
+  animation: none !important;
+  background: var(--accent);
+  isolation: isolate;
+}
+
+.hero-media::before,
+.hero-media::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hero-media > img {
+  display: none;
+}
+
+/* Each .hero-bg-tile is one full-size photo layer. */
+.hero-media .hero-bg-tile {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-repeat: no-repeat;
+  background-position: center 22%;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+  will-change: opacity, transform;
+  animation: namasi-hero-slide 18s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+/* Photo 1 */
+.hero-media .hero-bg-tile:nth-child(1) {
+  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb_cjC9SUwuH9SQReO9q5i90wXdB_TNdG7fvzusVbNLA&s');
+  animation-delay: 0s;
+}
+
+/* Photo 2 */
+.hero-media .hero-bg-tile:nth-child(2) {
+  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQioPgjgn75lT31U6CT9yh7h8LWsw5TFCWCnjUV6zAaWQ&s=10');
+  animation-delay: -12s;
+}
+
+/* Photo 3 */
+.hero-media .hero-bg-tile:nth-child(3) {
+  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf4y8BEWsn1SfydOekx0BTmpxA04qqK7AVomt_8EuKHA&s');
+  animation-delay: -6s;
+}
+
+/* Fourth tile becomes a soft shading layer for depth. */
+.hero-media .hero-bg-tile:nth-child(4) {
+  z-index: 2;
+  opacity: 1;
+  transform: none;
+  animation: none;
+  background-image: linear-gradient(180deg, rgba(44, 7, 11, 0) 42%, rgba(44, 7, 11, .58) 100%);
+}
+
+/* One photo is fully shown for about 6 seconds, then fades into the next. */
+@keyframes namasi-hero-slide {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  26% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+  33.33% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  93.33% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* If the page ever uses the older single <img> hero instead of the four
+   tiles, show the first photo anyway so the area is never blank. */
+@supports selector(:has(*)) {
+  .hero-media:not(:has(.hero-bg-tile))::before {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb_cjC9SUwuH9SQReO9q5i90wXdB_TNdG7fvzusVbNLA&s') center 22% / cover no-repeat;
+  }
+}
+
+/* Visitors who ask for less motion see one calm photo, no slideshow. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-media .hero-bg-tile {
+    animation: none !important;
+    opacity: 0;
+    transform: none;
+  }
+  .hero-media .hero-bg-tile:nth-child(1) { opacity: 1; }
+  .hero-media .hero-bg-tile:nth-child(4) { opacity: 1; }
+}
+
+/* On phones the photo band is shorter, so keep faces in frame. */
+@media (max-width: 600px) {
+  .hero-media .hero-bg-tile { background-position: center 26%; }
+}
+
+/* --------------------------------------------------------------------------
+   OPTIONAL — use local copies if the Google links ever stop loading.
+   Put the three photos in assets/images/ as hero-slide-1.jpg,
+   hero-slide-2.jpg and hero-slide-3.jpg, then remove the /* *\/ markers
+   around the three lines below.
+
+.hero-media .hero-bg-tile:nth-child(1) { background-image: url('images/hero-slide-1.jpg'); }
+.hero-media .hero-bg-tile:nth-child(2) { background-image: url('images/hero-slide-2.jpg'); }
+.hero-media .hero-bg-tile:nth-child(3) { background-image: url('images/hero-slide-3.jpg'); }
+   -------------------------------------------------------------------------- */
