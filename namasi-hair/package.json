@@ -1,0 +1,12 @@
+{
+  "name": "namasi-luxury-hair",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "register:ipn": "node --env-file=.env.local tools/register-ipn.mjs"
+  }
+}

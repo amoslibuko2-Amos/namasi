@@ -1,0 +1,79 @@
+{
+  "version": "sandbox-example-1",
+  "currency": "USD",
+  "products": {
+    "silk-straight": {
+      "name": "The Silk Straight",
+      "priceMinor": 28500,
+      "active": true,
+      "variants": [
+        "",
+        "18 inches (demo) / Natural black (demo)",
+        "20 inches (demo) / Natural black (demo)",
+        "22 inches (demo) / Natural black (demo)"
+      ]
+    },
+    "soft-wave": {
+      "name": "The Soft Wave",
+      "priceMinor": 32000,
+      "active": true,
+      "variants": [
+        "",
+        "18 inches (demo) / Natural black (demo)",
+        "20 inches (demo) / Natural black (demo)",
+        "22 inches (demo) / Natural black (demo)"
+      ]
+    },
+    "body-wave-bundle": {
+      "name": "Body Wave Bundles",
+      "priceMinor": 9500,
+      "active": true,
+      "variants": [
+        "",
+        "18 inches (demo) / Natural black (demo)",
+        "20 inches (demo) / Natural black (demo)",
+        "22 inches (demo) / Natural black (demo)"
+      ]
+    },
+    "lace-closure": {
+      "name": "The Lace Closure",
+      "priceMinor": 7500,
+      "active": true,
+      "variants": [
+        "",
+        "18 inches (demo) / Natural black (demo)",
+        "20 inches (demo) / Natural black (demo)",
+        "22 inches (demo) / Natural black (demo)"
+      ]
+    },
+    "care-set": {
+      "name": "The Care Ritual",
+      "priceMinor": 4500,
+      "active": true,
+      "variants": [
+        "",
+        "18 inches (demo) / Natural black (demo)",
+        "20 inches (demo) / Natural black (demo)",
+        "22 inches (demo) / Natural black (demo)"
+      ]
+    },
+    "deep-wave": {
+      "name": "The Deep Wave",
+      "priceMinor": 34500,
+      "active": true,
+      "variants": [
+        "",
+        "18 inches (demo) / Natural black (demo)",
+        "20 inches (demo) / Natural black (demo)",
+        "22 inches (demo) / Natural black (demo)"
+      ]
+    }
+  },
+  "shipping": {
+    "KE": {
+      "label": "SANDBOX ONLY \u2014 no real delivery promise",
+      "feeMinor": 0,
+      "taxBasisPoints": 0
+    }
+  }
+}
